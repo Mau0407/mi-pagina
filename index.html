@@ -7,133 +7,230 @@
 <style>
 :root{
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#faf8f5;--surface:#ffffff;--text:#1c1b19;--muted:#6b675f;--line:#e4dfd6;
-  --office:#2f6fb0;--bb:#2e8b57;--hp:#8a5a12;
-  color-scheme:light;
+  --bg:#f6f3ee;--surface:#fff;--text:#1b1a18;--muted:#68645c;--line:#e2ddd3;--shadow:0 10px 30px rgba(30,25,15,.10);
+  --o:#2f6fb0;--b:#2a8a55;--h:#9a6a14;color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#141311;--surface:#1e1d1a;--text:#f1eee8;--muted:#a39e93;--line:#34322d;--office:#6aa9e6;--bb:#58c98a;--hp:#e0b255;color-scheme:dark}
+  :root:not([data-theme="light"]){--bg:#0f0e0d;--surface:#1b1a18;--text:#f2efe9;--muted:#a8a398;--line:#33312c;--shadow:0 10px 30px rgba(0,0,0,.45);--o:#6fb0ef;--b:#5fd08f;--h:#e6b85c;color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#141311;--surface:#1e1d1a;--text:#f1eee8;--muted:#a39e93;--line:#34322d;--office:#6aa9e6;--bb:#58c98a;--hp:#e0b255;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root[data-theme="dark"]{--bg:#0f0e0d;--surface:#1b1a18;--text:#f2efe9;--muted:#a8a398;--line:#33312c;--shadow:0 10px 30px rgba(0,0,0,.45);--o:#6fb0ef;--b:#5fd08f;--h:#e6b85c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.65}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px 56px}
-header{padding:48px 0 24px}
-.kicker{font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:12px 0 14px;letter-spacing:-.02em}
-.lead{color:var(--muted);font-size:18px;max-width:60ch;margin:0}
-.countdown{margin:28px 0 8px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--hp);border-radius:10px;padding:16px 18px;font-family:system-ui,sans-serif}
-.countdown b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
-.countdown .t{font-size:clamp(22px,5vw,30px);font-weight:700;color:var(--hp);font-variant-numeric:tabular-nums}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px;font-family:system-ui,sans-serif}
-nav button{cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 16px;border-radius:999px;font-size:15px;font-weight:600}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 60px}
+.sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.hero{position:relative;margin:0 -20px;padding:56px 20px 36px;background:radial-gradient(900px 300px at 20% -10%,rgba(106,176,239,.22),transparent 60%),radial-gradient(700px 300px at 90% 0,rgba(230,184,92,.20),transparent 60%)}
+.kicker{font:700 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(40px,9vw,76px);line-height:1;margin:14px 0 16px;letter-spacing:-.03em}
+h1 em{font-style:italic;background:linear-gradient(90deg,var(--o),var(--b),var(--h));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:19px;max-width:58ch;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:32px 0 0}
+.card{position:relative;display:block;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:5/6;box-shadow:var(--shadow);transition:transform .25s;text-align:left;color:#fff;background:#000}
+.card:hover{transform:translateY(-4px)}
+.card:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.82));font-family:system-ui,sans-serif}
+.cap b{display:block;font-size:clamp(15px,2.6vw,20px);font-family:Georgia,serif}
+.cap small{opacity:.85;font-size:12px}
+.countdown{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 20px;box-shadow:var(--shadow);font-family:system-ui,sans-serif}
+.countdown .l{font-size:13px;color:var(--muted);font-weight:600;flex:1 1 220px}
+.countdown .t{display:flex;gap:10px}
+.u{text-align:center;min-width:58px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.u b{display:block;font-size:24px;color:var(--h);font-variant-numeric:tabular-nums;line-height:1.2}
+.u small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;flex-wrap:wrap;padding:14px 0;margin-top:20px;background:var(--bg);font-family:system-ui,sans-serif}
+nav button{cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 18px;border-radius:999px;font-size:15px;font-weight:600}
 nav button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
 nav button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-.panel{display:none;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:26px 24px}
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .panel.on{display:block}
-.panel h2{margin:0 0 4px;font-size:30px}
+.banner{height:clamp(150px,30vw,250px);position:relative}
+.banner svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:26px 26px 30px}
+.panel h2{margin:0 0 4px;font-size:clamp(28px,5vw,38px);line-height:1.1}
 .tag{font:14px/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 18px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0;font-family:system-ui,sans-serif}
-.facts div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.facts small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.facts div{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:10px 12px}
+.facts small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
 .facts span{font-weight:700;font-size:16px}
-h3{font:700 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--c);margin:22px 0 8px}
+h3{font:700 12px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--c);margin:24px 0 10px}
 .panel p{margin:0 0 10px}
 .panel ul{margin:0;padding-left:20px}
-.panel li{margin:4px 0}
-.quote{border-left:3px solid var(--c);padding:4px 0 4px 14px;margin:18px 0 0;font-style:italic;color:var(--muted)}
-.o{--c:var(--office)}.b{--c:var(--bb)}.h{--c:var(--hp)}
-h2.sec{font-size:24px;margin:44px 0 14px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font:15px/1.45 system-ui,sans-serif;min-width:560px;background:var(--surface);border:1px solid var(--line)}
-th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.panel li{margin:5px 0}
+.quote{border-left:3px solid var(--c);padding:6px 0 6px 14px;margin:20px 0 0;font-style:italic;color:var(--muted)}
+.o{--c:var(--o)}.b{--c:var(--b)}.h{--c:var(--h)}
+h2.sec{font-size:28px;margin:52px 0 16px}
+.scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font:15px/1.45 system-ui,sans-serif;min-width:560px;background:var(--surface)}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+th:nth-child(2){color:var(--o)}th:nth-child(3){color:var(--b)}th:nth-child(4){color:var(--h)}
 td:first-child{font-weight:700;color:var(--muted)}
 footer{margin-top:36px;font:13px/1.5 system-ui,sans-serif;color:var(--muted)}
+@media(max-width:560px){.cards{gap:8px}.card{aspect-ratio:3/5}.cap small{display:none}.body{padding:20px 18px 24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
 </style>
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe4f8"/><stop offset="1" stop-color="#7fb0de"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c6b43"/><stop offset="1" stop-color="#0a2417"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#f08a24"/></radialGradient>
+  <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080b28"/><stop offset="1" stop-color="#47337e"/></linearGradient>
+
+  <symbol id="art-o" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="240" fill="url(#go)"/>
+    <rect x="26" y="26" width="112" height="104" rx="4" fill="#eef6ff" stroke="#fff" stroke-width="4"/>
+    <g stroke="#b8d2ea" stroke-width="3"><path d="M30 48h104M30 64h104M30 80h104M30 96h104M30 112h104"/></g>
+    <rect x="165" y="30" width="60" height="10" rx="5" fill="#fff8d6"/>
+    <rect y="178" width="400" height="62" fill="#8a5a38"/><rect y="178" width="400" height="8" fill="#a8744c"/>
+    <rect x="170" y="78" width="136" height="88" rx="7" fill="#2a2e35"/>
+    <rect x="178" y="86" width="120" height="72" rx="3" fill="#5aa0dc"/>
+    <g stroke="#fff" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"><path d="M188 100h60M188 114h90M188 128h44"/></g>
+    <rect x="228" y="166" width="20" height="12" fill="#2a2e35"/><rect x="214" y="174" width="48" height="5" rx="2" fill="#3a3f48"/>
+    <g><rect x="48" y="160" width="84" height="18" fill="#fff"/><rect x="52" y="146" width="84" height="16" fill="#f4f0e4"/><rect x="46" y="132" width="84" height="16" fill="#fff"/>
+    <path d="M56 140h40M58 154h50M56 168h44" stroke="#c9c3b3" stroke-width="2"/></g>
+    <rect x="326" y="146" width="36" height="32" rx="5" fill="#fff"/><path d="M362 152h8a8 8 0 010 16h-8" fill="none" stroke="#fff" stroke-width="5"/>
+    <path d="M336 138q-6-10 0-18M350 138q-6-10 0-18" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="art-b" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="240" fill="url(#gb)"/>
+    <circle cx="310" cy="150" r="58" fill="url(#sun)" opacity=".92"/>
+    <path d="M0 190l50-34h60l22 18 30-24h70l24 20 34-22h110v92H0z" fill="#0a1a12"/>
+    <path d="M0 214l70-18 90 14 100-16 140 14v32H0z" fill="#06100b"/>
+    <path d="M186 60h28v52l46 76q8 16-10 16H150q-18 0-10-16l46-76z" fill="#cffbe0" fill-opacity=".22" stroke="#d6ffe6" stroke-width="3"/>
+    <path d="M168 150h64l28 40q8 14-10 14H150q-18 0-10-14z" fill="#59f19a" fill-opacity=".8"/>
+    <circle cx="200" cy="168" r="4" fill="#d6ffe6"/><circle cx="214" cy="178" r="3" fill="#d6ffe6"/>
+    <rect x="180" y="50" width="40" height="10" rx="3" fill="#d6ffe6" fill-opacity=".5"/>
+    <g font-family="system-ui,sans-serif" font-weight="700" fill="#fff">
+      <rect x="22" y="22" width="50" height="50" rx="5" fill="#1f7a49" stroke="#fff" stroke-width="2"/><text x="30" y="40" font-size="10">35</text><text x="30" y="62" font-size="24">Br</text>
+      <rect x="80" y="22" width="50" height="50" rx="5" fill="#1f7a49" stroke="#fff" stroke-width="2"/><text x="88" y="40" font-size="10">56</text><text x="88" y="62" font-size="24">Ba</text>
+    </g>
+  </symbol>
+
+  <symbol id="art-h" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="240" fill="url(#gh)"/>
+    <g fill="#fff"><circle cx="40" cy="30" r="1.6"/><circle cx="90" cy="70" r="1.2"/><circle cx="140" cy="24" r="1.8"/><circle cx="210" cy="44" r="1.2"/><circle cx="260" cy="20" r="1.6"/><circle cx="360" cy="110" r="1.4"/><circle cx="30" cy="120" r="1.4"/><circle cx="300" cy="40" r="1.2"/><circle cx="180" cy="90" r="1"/><circle cx="388" cy="40" r="1.4"/></g>
+    <circle cx="330" cy="64" r="30" fill="#f7efc9"/><circle cx="342" cy="56" r="30" fill="#2a2a66" opacity=".35"/>
+    <path d="M0 200q90-34 180-22t220-8v70H0z" fill="#0b0c22"/>
+    <g fill="#07071a">
+      <rect x="126" y="150" width="148" height="70"/>
+      <rect x="132" y="100" width="24" height="52"/><path d="M128 100l16-34 16 34z"/>
+      <rect x="188" y="72" width="28" height="80"/><path d="M184 72l18-44 18 44z"/>
+      <rect x="248" y="112" width="24" height="40"/><path d="M244 112l16-30 16 30z"/>
+      <rect x="160" y="130" width="22" height="22"/>
+    </g>
+    <g fill="#ffd66b"><rect x="140" y="112" width="6" height="10" rx="3"/><rect x="198" y="92" width="6" height="12" rx="3"/><rect x="198" y="118" width="6" height="12" rx="3"/><rect x="256" y="124" width="6" height="10" rx="3"/><rect x="146" y="168" width="6" height="10" rx="3"/><rect x="200" y="170" width="6" height="12" rx="3"/><rect x="248" y="170" width="6" height="10" rx="3"/></g>
+    <polygon points="74,26 50,78 68,78 56,128 100,66 80,66 94,26" fill="#ffd66b" stroke="#fff3c0" stroke-width="2" stroke-linejoin="round"/>
+  </symbol>
+</defs>
+</svg>
+
 <div class="wrap">
-<header>
+<header class="hero">
   <div class="kicker">Series y streaming</div>
-  <h1>Tres series, tres mundos</h1>
+  <h1>Tres series,<br><em>tres mundos</em></h1>
   <p class="lead">Una oficina absurda en Pensilvania, un profesor de química en Albuquerque y un niño mago que regresa a la pantalla esta Navidad.</p>
-  <div class="countdown" aria-live="polite">
-    <b>Estreno de Harry Potter y la piedra filosofal en HBO Max</b>
-    <div class="t" id="cd">Calculando…</div>
+
+  <div class="cards">
+    <button class="card" data-go="o" aria-label="Ver The Office"><svg><use href="#art-o"/></svg><span class="cap"><b>The Office</b><small>Comedia · NBC</small></span></button>
+    <button class="card" data-go="b" aria-label="Ver Breaking Bad"><svg><use href="#art-b"/></svg><span class="cap"><b>Breaking Bad</b><small>Drama · AMC</small></span></button>
+    <button class="card" data-go="h" aria-label="Ver Harry Potter"><svg><use href="#art-h"/></svg><span class="cap"><b>Harry Potter</b><small>Fantasía · HBO</small></span></button>
+  </div>
+
+  <div class="countdown" aria-live="off">
+    <div class="l">Estreno de <i>Harry Potter y la piedra filosofal</i> en HBO Max · 25 de diciembre de 2026</div>
+    <div class="t">
+      <div class="u"><b id="cd-d">–</b><small>días</small></div>
+      <div class="u"><b id="cd-h">–</b><small>horas</small></div>
+      <div class="u"><b id="cd-m">–</b><small>min</small></div>
+      <div class="u"><b id="cd-s">–</b><small>seg</small></div>
+    </div>
   </div>
 </header>
 
-<nav role="tablist" aria-label="Series">
-  <button role="tab" id="tab-o" aria-selected="true" aria-controls="p-o" style="--c:var(--office)">The Office</button>
-  <button role="tab" id="tab-b" aria-selected="false" aria-controls="p-b" style="--c:var(--bb)">Breaking Bad</button>
-  <button role="tab" id="tab-h" aria-selected="false" aria-controls="p-h" style="--c:var(--hp)">Harry Potter (HBO)</button>
+<nav role="tablist" aria-label="Series" id="tabs">
+  <button role="tab" id="tab-o" aria-selected="true" aria-controls="p-o" style="--c:var(--o)">The Office</button>
+  <button role="tab" id="tab-b" aria-selected="false" aria-controls="p-b" style="--c:var(--b)">Breaking Bad</button>
+  <button role="tab" id="tab-h" aria-selected="false" aria-controls="p-h" style="--c:var(--h)">Harry Potter (HBO)</button>
 </nav>
 
 <section class="panel o on" id="p-o" role="tabpanel" aria-labelledby="tab-o">
-  <h2>The Office</h2>
-  <p class="tag">Comedia · Falso documental · NBC</p>
-  <div class="facts">
-    <div><small>Emisión</small><span>2005 – 2013</span></div>
-    <div><small>Temporadas</small><span>9 (201 episodios)</span></div>
-    <div><small>Creador (EE. UU.)</small><span>Greg Daniels</span></div>
-    <div><small>Protagonista</small><span>Steve Carell</span></div>
+  <div class="banner"><svg role="img" aria-label="Ilustración de un escritorio de oficina con monitor, papeles y una taza"><use href="#art-o"/></svg></div>
+  <div class="body">
+    <h2>The Office</h2>
+    <p class="tag">Comedia · Falso documental · NBC</p>
+    <div class="facts">
+      <div><small>Emisión</small><span>2005 – 2013</span></div>
+      <div><small>Temporadas</small><span>9 (201 episodios)</span></div>
+      <div><small>Creador (EE. UU.)</small><span>Greg Daniels</span></div>
+      <div><small>Protagonista</small><span>Steve Carell</span></div>
+    </div>
+    <p>Adaptación de la serie británica de Ricky Gervais y Stephen Merchant. Sigue el día a día de los empleados de Dunder Mifflin, una empresa de papel en Scranton, grabado como si un equipo de documental los observara todo el tiempo.</p>
+    <h3>Por qué funciona</h3>
+    <ul>
+      <li>Humor de la incomodidad: Michael Scott es el jefe que quiere ser querido y no sabe cómo.</li>
+      <li>Las miradas a cámara de Jim convirtieron al espectador en cómplice.</li>
+      <li>Personajes secundarios memorables: Dwight, Pam, Angela, Kevin, Stanley.</li>
+      <li>Se puede ver episodio suelto o en maratón, una y otra vez.</li>
+    </ul>
+    <p class="quote">Tip: empieza por la temporada 2 si quieres ver cuándo la serie encuentra su voz propia.</p>
   </div>
-  <p>Adaptación de la serie británica de Ricky Gervais y Stephen Merchant. Sigue el día a día de los empleados de Dunder Mifflin, una empresa de papel en Scranton, grabado como si un equipo de documental los observara todo el tiempo.</p>
-  <h3>Por qué funciona</h3>
-  <ul>
-    <li>Humor de la incomodidad: Michael Scott es el jefe que quiere ser querido y no sabe cómo.</li>
-    <li>Las miradas a cámara de Jim convirtieron al espectador en cómplice.</li>
-    <li>Personajes secundarios memorables: Dwight, Pam, Angela, Kevin, Stanley.</li>
-    <li>Es de esas series que se pueden volver a ver una y otra vez, episodio suelto o maratón.</li>
-  </ul>
-  <p class="quote">Tip: empieza por la temporada 2 si quieres ver cuándo la serie encuentra su voz propia.</p>
 </section>
 
 <section class="panel b" id="p-b" role="tabpanel" aria-labelledby="tab-b">
-  <h2>Breaking Bad</h2>
-  <p class="tag">Drama criminal · AMC</p>
-  <div class="facts">
-    <div><small>Emisión</small><span>2008 – 2013</span></div>
-    <div><small>Temporadas</small><span>5 (62 episodios)</span></div>
-    <div><small>Creador</small><span>Vince Gilligan</span></div>
-    <div><small>Protagonista</small><span>Bryan Cranston</span></div>
+  <div class="banner"><svg role="img" aria-label="Ilustración de un matraz, el desierto al atardecer y dos casillas de elementos químicos"><use href="#art-b"/></svg></div>
+  <div class="body">
+    <h2>Breaking Bad</h2>
+    <p class="tag">Drama criminal · AMC</p>
+    <div class="facts">
+      <div><small>Emisión</small><span>2008 – 2013</span></div>
+      <div><small>Temporadas</small><span>5 (62 episodios)</span></div>
+      <div><small>Creador</small><span>Vince Gilligan</span></div>
+      <div><small>Protagonista</small><span>Bryan Cranston</span></div>
+    </div>
+    <p>Walter White, un profesor de química de secundaria con cáncer de pulmón, empieza a fabricar metanfetamina junto a su exalumno Jesse Pinkman (Aaron Paul) para asegurar el futuro económico de su familia. Lo que parece un plan temporal lo transforma por completo.</p>
+    <h3>Por qué funciona</h3>
+    <ul>
+      <li>Una transformación de personaje paso a paso, con consecuencias reales.</li>
+      <li>Guion muy cuidado: cada decisión empuja la siguiente.</li>
+      <li>Fotografía y ambientación del desierto de Nuevo México inconfundibles.</li>
+      <li>Universo ampliado: la serie <em>Better Call Saul</em> y la película <em>El Camino</em>.</li>
+    </ul>
+    <p class="quote">Tip: ve la serie en orden y evita los spoilers; gran parte del impacto está en no saber a dónde va.</p>
   </div>
-  <p>Walter White, un profesor de química de secundaria con cáncer de pulmón, empieza a fabricar metanfetamina junto a su exalumno Jesse Pinkman (Aaron Paul) para asegurar el futuro económico de su familia. Lo que parece un plan temporal lo transforma por completo.</p>
-  <h3>Por qué funciona</h3>
-  <ul>
-    <li>Una transformación de personaje paso a paso, con consecuencias reales.</li>
-    <li>Guion muy cuidado: cada decisión empuja la siguiente.</li>
-    <li>Fotografía y ambientación del desierto de Nuevo México inconfundibles.</li>
-    <li>Universo ampliado: la serie <em>Better Call Saul</em> y la película <em>El Camino</em>.</li>
-  </ul>
-  <p class="quote">Tip: ve la serie en orden y evita los spoilers; gran parte del impacto está en no saber a dónde va.</p>
 </section>
 
 <section class="panel h" id="p-h" role="tabpanel" aria-labelledby="tab-h">
-  <h2>Harry Potter y la piedra filosofal</h2>
-  <p class="tag">Fantasía · HBO / HBO Max · Temporada 1</p>
-  <div class="facts">
-    <div><small>Estreno</small><span>25 dic 2026</span></div>
-    <div><small>Episodios</small><span>8</span></div>
-    <div><small>Harry</small><span>Dominic McLaughlin</span></div>
-    <div><small>Dumbledore</small><span>John Lithgow</span></div>
+  <div class="banner"><svg role="img" aria-label="Ilustración de un castillo de noche con luna, estrellas y un rayo dorado"><use href="#art-h"/></svg></div>
+  <div class="body">
+    <h2>Harry Potter y la piedra filosofal</h2>
+    <p class="tag">Fantasía · HBO / HBO Max · Temporada 1</p>
+    <div class="facts">
+      <div><small>Estreno</small><span>25 dic 2026</span></div>
+      <div><small>Episodios</small><span>8</span></div>
+      <div><small>Harry</small><span>Dominic McLaughlin</span></div>
+      <div><small>Dumbledore</small><span>John Lithgow</span></div>
+    </div>
+    <p>HBO adapta los libros de J. K. Rowling con la idea de dedicar una temporada a cada libro. Esta primera temporada cubre la historia de la piedra filosofal, con un elenco completamente nuevo: Arabella Stanton es Hermione y Alastair Stout es Ron.</p>
+    <h3>Calendario de estreno</h3>
+    <ul>
+      <li>25 de diciembre: los dos primeros episodios juntos (medianoche PST / 3 a. m. EST).</li>
+      <li>Luego, un episodio por semana los domingos, del 3 de enero al 7 de febrero.</li>
+      <li>La temporada 2, <em>La cámara secreta</em>, ya está confirmada, sin fecha anunciada.</li>
+    </ul>
+    <h3>Lo que se espera</h3>
+    <ul>
+      <li>Más tiempo en pantalla para detalles de los libros que las películas recortaron.</li>
+      <li>Un adelanto de fecha: se esperaba en 2027, pero llegó para Navidad de 2026.</li>
+    </ul>
+    <p class="quote">Nota: la disponibilidad exacta depende de tu país y de tu plan de HBO Max.</p>
   </div>
-  <p>HBO adapta los libros de J. K. Rowling con la idea de dedicar una temporada a cada libro. Esta primera temporada cubre la historia de la piedra filosofal, con un elenco completamente nuevo: Arabella Stanton es Hermione y Alastair Stout es Ron.</p>
-  <h3>Calendario de estreno</h3>
-  <ul>
-    <li>25 de diciembre: los dos primeros episodios juntos (medianoche PST / 3 a. m. EST).</li>
-    <li>Luego, un episodio por semana los domingos, del 3 de enero al 7 de febrero.</li>
-    <li>La temporada 2, <em>La cámara secreta</em>, ya está confirmada, sin fecha anunciada.</li>
-  </ul>
-  <h3>Lo que se espera</h3>
-  <ul>
-    <li>Más tiempo en pantalla para detalles de los libros que las películas recortaron.</li>
-    <li>Un adelanto de fecha: se esperaba en 2027, pero llegó para Navidad de 2026.</li>
-  </ul>
-  <p class="quote">Nota: la disponibilidad exacta depende de tu país y de tu plan de HBO Max.</p>
 </section>
 
 <h2 class="sec">Comparación rápida</h2>
@@ -150,28 +247,35 @@ footer{margin-top:36px;font:13px/1.5 system-ui,sans-serif;color:var(--muted)}
 </table>
 </div>
 
-<footer>Fechas de estreno de Harry Potter según los anuncios de HBO. La disponibilidad de las tres series en plataformas varía por país.</footer>
+<footer>Las ilustraciones son originales y no son imágenes oficiales de las series. Fechas de estreno de Harry Potter según los anuncios de HBO; la disponibilidad en plataformas varía por país.</footer>
 </div>
 
 <script>
 (function(){
-  var tabs=document.querySelectorAll('nav button');
-  tabs.forEach(function(t){
-    t.addEventListener('click',function(){
-      tabs.forEach(function(x){
-        var on=x===t;
-        x.setAttribute('aria-selected',on);
-        document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);
-      });
+  var tabs=document.querySelectorAll('#tabs button');
+  function show(k){
+    tabs.forEach(function(x){
+      var on=x.id==='tab-'+k;
+      x.setAttribute('aria-selected',on);
+      document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);
+    });
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t.id.slice(4));});});
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('click',function(){
+      show(c.getAttribute('data-go'));
+      document.getElementById('tabs').scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
   var target=Date.UTC(2026,11,25,8,0,0); // 25 dic 2026, 3 a. m. EST
-  var el=document.getElementById('cd');
+  var ids={d:'cd-d',h:'cd-h',m:'cd-m',s:'cd-s'};
+  function set(k,v){document.getElementById(ids[k]).textContent=v;}
   function tick(){
-    var d=target-Date.now();
-    if(d<=0){el.textContent='¡Ya está disponible!';return;}
-    var days=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
-    el.textContent=days+' d · '+h+' h · '+m+' min · '+s+' s';
+    var d=Math.max(0,target-Date.now());
+    set('d',Math.floor(d/864e5));
+    set('h',String(Math.floor(d%864e5/36e5)).padStart(2,'0'));
+    set('m',String(Math.floor(d%36e5/6e4)).padStart(2,'0'));
+    set('s',String(Math.floor(d%6e4/1e3)).padStart(2,'0'));
   }
   tick();setInterval(tick,1000);
 })();
