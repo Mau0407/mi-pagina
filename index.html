@@ -1,11 +1,180 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tres series, tres mundos</title>
+<style>
+:root{
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#faf8f5;--surface:#ffffff;--text:#1c1b19;--muted:#6b675f;--line:#e4dfd6;
+  --office:#2f6fb0;--bb:#2e8b57;--hp:#8a5a12;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#141311;--surface:#1e1d1a;--text:#f1eee8;--muted:#a39e93;--line:#34322d;--office:#6aa9e6;--bb:#58c98a;--hp:#e0b255;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#141311;--surface:#1e1d1a;--text:#f1eee8;--muted:#a39e93;--line:#34322d;--office:#6aa9e6;--bb:#58c98a;--hp:#e0b255;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 56px}
+header{padding:48px 0 24px}
+.kicker{font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(34px,7vw,56px);line-height:1.05;margin:12px 0 14px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:18px;max-width:60ch;margin:0}
+.countdown{margin:28px 0 8px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--hp);border-radius:10px;padding:16px 18px;font-family:system-ui,sans-serif}
+.countdown b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.countdown .t{font-size:clamp(22px,5vw,30px);font-weight:700;color:var(--hp);font-variant-numeric:tabular-nums}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 18px;font-family:system-ui,sans-serif}
+nav button{cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:10px 16px;border-radius:999px;font-size:15px;font-weight:600}
+nav button[aria-selected="true"]{background:var(--c);border-color:var(--c);color:#fff}
+nav button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.panel{display:none;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:26px 24px}
+.panel.on{display:block}
+.panel h2{margin:0 0 4px;font-size:30px}
+.tag{font:14px/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0;font-family:system-ui,sans-serif}
+.facts div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.facts small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.facts span{font-weight:700;font-size:16px}
+h3{font:700 13px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--c);margin:22px 0 8px}
+.panel p{margin:0 0 10px}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:4px 0}
+.quote{border-left:3px solid var(--c);padding:4px 0 4px 14px;margin:18px 0 0;font-style:italic;color:var(--muted)}
+.o{--c:var(--office)}.b{--c:var(--bb)}.h{--c:var(--hp)}
+h2.sec{font-size:24px;margin:44px 0 14px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font:15px/1.45 system-ui,sans-serif;min-width:560px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+td:first-child{font-weight:700;color:var(--muted)}
+footer{margin-top:36px;font:13px/1.5 system-ui,sans-serif;color:var(--muted)}
+</style>
 </head>
 <body>
-    <h1>Hola mundo!</h1>
+<div class="wrap">
+<header>
+  <div class="kicker">Series y streaming</div>
+  <h1>Tres series, tres mundos</h1>
+  <p class="lead">Una oficina absurda en Pensilvania, un profesor de química en Albuquerque y un niño mago que regresa a la pantalla esta Navidad.</p>
+  <div class="countdown" aria-live="polite">
+    <b>Estreno de Harry Potter y la piedra filosofal en HBO Max</b>
+    <div class="t" id="cd">Calculando…</div>
+  </div>
+</header>
+
+<nav role="tablist" aria-label="Series">
+  <button role="tab" id="tab-o" aria-selected="true" aria-controls="p-o" style="--c:var(--office)">The Office</button>
+  <button role="tab" id="tab-b" aria-selected="false" aria-controls="p-b" style="--c:var(--bb)">Breaking Bad</button>
+  <button role="tab" id="tab-h" aria-selected="false" aria-controls="p-h" style="--c:var(--hp)">Harry Potter (HBO)</button>
+</nav>
+
+<section class="panel o on" id="p-o" role="tabpanel" aria-labelledby="tab-o">
+  <h2>The Office</h2>
+  <p class="tag">Comedia · Falso documental · NBC</p>
+  <div class="facts">
+    <div><small>Emisión</small><span>2005 – 2013</span></div>
+    <div><small>Temporadas</small><span>9 (201 episodios)</span></div>
+    <div><small>Creador (EE. UU.)</small><span>Greg Daniels</span></div>
+    <div><small>Protagonista</small><span>Steve Carell</span></div>
+  </div>
+  <p>Adaptación de la serie británica de Ricky Gervais y Stephen Merchant. Sigue el día a día de los empleados de Dunder Mifflin, una empresa de papel en Scranton, grabado como si un equipo de documental los observara todo el tiempo.</p>
+  <h3>Por qué funciona</h3>
+  <ul>
+    <li>Humor de la incomodidad: Michael Scott es el jefe que quiere ser querido y no sabe cómo.</li>
+    <li>Las miradas a cámara de Jim convirtieron al espectador en cómplice.</li>
+    <li>Personajes secundarios memorables: Dwight, Pam, Angela, Kevin, Stanley.</li>
+    <li>Es de esas series que se pueden volver a ver una y otra vez, episodio suelto o maratón.</li>
+  </ul>
+  <p class="quote">Tip: empieza por la temporada 2 si quieres ver cuándo la serie encuentra su voz propia.</p>
+</section>
+
+<section class="panel b" id="p-b" role="tabpanel" aria-labelledby="tab-b">
+  <h2>Breaking Bad</h2>
+  <p class="tag">Drama criminal · AMC</p>
+  <div class="facts">
+    <div><small>Emisión</small><span>2008 – 2013</span></div>
+    <div><small>Temporadas</small><span>5 (62 episodios)</span></div>
+    <div><small>Creador</small><span>Vince Gilligan</span></div>
+    <div><small>Protagonista</small><span>Bryan Cranston</span></div>
+  </div>
+  <p>Walter White, un profesor de química de secundaria con cáncer de pulmón, empieza a fabricar metanfetamina junto a su exalumno Jesse Pinkman (Aaron Paul) para asegurar el futuro económico de su familia. Lo que parece un plan temporal lo transforma por completo.</p>
+  <h3>Por qué funciona</h3>
+  <ul>
+    <li>Una transformación de personaje paso a paso, con consecuencias reales.</li>
+    <li>Guion muy cuidado: cada decisión empuja la siguiente.</li>
+    <li>Fotografía y ambientación del desierto de Nuevo México inconfundibles.</li>
+    <li>Universo ampliado: la serie <em>Better Call Saul</em> y la película <em>El Camino</em>.</li>
+  </ul>
+  <p class="quote">Tip: ve la serie en orden y evita los spoilers; gran parte del impacto está en no saber a dónde va.</p>
+</section>
+
+<section class="panel h" id="p-h" role="tabpanel" aria-labelledby="tab-h">
+  <h2>Harry Potter y la piedra filosofal</h2>
+  <p class="tag">Fantasía · HBO / HBO Max · Temporada 1</p>
+  <div class="facts">
+    <div><small>Estreno</small><span>25 dic 2026</span></div>
+    <div><small>Episodios</small><span>8</span></div>
+    <div><small>Harry</small><span>Dominic McLaughlin</span></div>
+    <div><small>Dumbledore</small><span>John Lithgow</span></div>
+  </div>
+  <p>HBO adapta los libros de J. K. Rowling con la idea de dedicar una temporada a cada libro. Esta primera temporada cubre la historia de la piedra filosofal, con un elenco completamente nuevo: Arabella Stanton es Hermione y Alastair Stout es Ron.</p>
+  <h3>Calendario de estreno</h3>
+  <ul>
+    <li>25 de diciembre: los dos primeros episodios juntos (medianoche PST / 3 a. m. EST).</li>
+    <li>Luego, un episodio por semana los domingos, del 3 de enero al 7 de febrero.</li>
+    <li>La temporada 2, <em>La cámara secreta</em>, ya está confirmada, sin fecha anunciada.</li>
+  </ul>
+  <h3>Lo que se espera</h3>
+  <ul>
+    <li>Más tiempo en pantalla para detalles de los libros que las películas recortaron.</li>
+    <li>Un adelanto de fecha: se esperaba en 2027, pero llegó para Navidad de 2026.</li>
+  </ul>
+  <p class="quote">Nota: la disponibilidad exacta depende de tu país y de tu plan de HBO Max.</p>
+</section>
+
+<h2 class="sec">Comparación rápida</h2>
+<div class="scroll">
+<table>
+  <thead><tr><th></th><th>The Office</th><th>Breaking Bad</th><th>Harry Potter</th></tr></thead>
+  <tbody>
+    <tr><td>Género</td><td>Comedia</td><td>Drama criminal</td><td>Fantasía</td></tr>
+    <tr><td>Cadena</td><td>NBC</td><td>AMC</td><td>HBO</td></tr>
+    <tr><td>Estado</td><td>Terminada (2013)</td><td>Terminada (2013)</td><td>Estreno 25 dic 2026</td></tr>
+    <tr><td>Tono</td><td>Ligero, cálido</td><td>Tenso, oscuro</td><td>Aventura, magia</td></tr>
+    <tr><td>Ideal para</td><td>Relajarse</td><td>Maratón intenso</td><td>Ver en familia</td></tr>
+  </tbody>
+</table>
+</div>
+
+<footer>Fechas de estreno de Harry Potter según los anuncios de HBO. La disponibilidad de las tres series en plataformas varía por país.</footer>
+</div>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('nav button');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){
+        var on=x===t;
+        x.setAttribute('aria-selected',on);
+        document.getElementById(x.getAttribute('aria-controls')).classList.toggle('on',on);
+      });
+    });
+  });
+  var target=Date.UTC(2026,11,25,8,0,0); // 25 dic 2026, 3 a. m. EST
+  var el=document.getElementById('cd');
+  function tick(){
+    var d=target-Date.now();
+    if(d<=0){el.textContent='¡Ya está disponible!';return;}
+    var days=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+    el.textContent=days+' d · '+h+' h · '+m+' min · '+s+' s';
+  }
+  tick();setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>
